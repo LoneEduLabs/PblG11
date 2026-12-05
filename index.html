@@ -3,165 +3,164 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PBL Student Dashboard | Alrowad International Schools</title>
+<title>PBL Dashboards | Alrowad International Schools</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#13203A;--muted:#5D6B82;--line:#DDE3EC;--accent:#4C6EF5;--accent2:#7048E8;--gold:#F5B841;--bad:#E03131;
+ --sel:linear-gradient(135deg,#4C6EF5 0%,#7048E8 100%);
+ --shell:radial-gradient(1100px 650px at 12% -15%,rgba(76,110,245,.30),transparent 60%),radial-gradient(900px 600px at 105% 115%,rgba(112,72,232,.28),transparent 60%),linear-gradient(140deg,#050A16 0%,#0B1530 48%,#141F44 100%)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font:15px/1.55 'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--shell);background-attachment:fixed;min-height:100vh}
+.logo{position:fixed;z-index:5;object-fit:contain;background:transparent;pointer-events:none}
+.logo-l{top:12px;left:18px;height:56px;max-width:220px}
+.logo-r{top:12px;right:18px;height:56px;max-width:220px}
+.logo.missing{display:none}
+.phases{position:fixed;top:78px;left:18px;display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:.66rem;font-weight:800;letter-spacing:.06em;color:#DCE5F4}
+.phases b{color:var(--gold);font-size:.72rem;margin-right:2px}
+.phases span{padding:3px 7px;border-radius:99px;border:1px solid rgba(255,255,255,.16)}
+.phases span.on{background:var(--gold);border-color:var(--gold);color:#13203A}
+.phases span.done{color:#8EA2C4;border-style:dashed;text-decoration:line-through}
+.phases i{font-style:normal;color:#7F93B5}
+.modal{position:fixed;inset:0;display:grid;place-items:center;padding:24px;background:rgba(5,10,22,.35);backdrop-filter:blur(2px)}
+.mbox{width:min(1040px,100%);background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.mhead{padding:26px 30px 18px;background:linear-gradient(135deg,#0B1530,#1C2A5C);color:#fff;text-align:center}
+.mlogo{display:block;height:64px;max-width:240px;margin:0 auto 10px;object-fit:contain;background:transparent}
+.mlogo.missing{display:none}
+.checkbar{display:flex;justify-content:center;padding:6px 26px 4px}
+.checkbtn{display:inline-flex;align-items:center;gap:10px;border:none;border-radius:14px;padding:13px 26px;font:inherit;font-weight:800;font-size:.95rem;letter-spacing:.04em;color:#13203A;background:linear-gradient(135deg,#F5B841,#FFD98A);cursor:pointer;box-shadow:0 12px 24px -14px rgba(245,184,65,.9)}
+.checkbtn:hover{filter:brightness(1.05)}
+.cform{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;padding:22px 26px 6px}
+.cform label{display:block;font-size:.8rem;font-weight:700;margin-bottom:6px;color:#2B3A55}
+.cform input,.cform select{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;font:inherit;background:#F7F9FC}
+.cform input:focus,.cform select:focus{outline:none;border-color:var(--accent);background:#fff}
+.btnp{border:none;border-radius:11px;padding:12px 20px;font:inherit;font-weight:800;color:#fff;background:var(--sel);cursor:pointer}
+.btng{border:1.5px solid var(--line);border-radius:11px;padding:10px 16px;font:inherit;font-weight:700;background:#fff;cursor:pointer}
+.cmsg{padding:4px 26px;min-height:1.4em;font-size:.86rem;color:var(--bad)}
+.cmsg.ok{color:#1E9E5A}
+.results{display:grid;gap:12px;padding:6px 26px 10px}
+.res{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.res:hover{border-color:var(--accent);transform:translateY(-1px)}
+.res .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:1.3rem;background:var(--sel)}
+.res b{display:block;font-size:.95rem}
+.res small{display:block;color:var(--muted);font-size:.8rem}
+.res .tag{font-size:.72rem;font-weight:800;border-radius:99px;padding:4px 10px;background:#EDF1FE;color:#7048E8;white-space:nowrap}
+.res .tag.done{background:#E3F6EA;color:#1E9E5A}
+.res .fb{display:block;font-size:.76rem;color:#B07D16;font-weight:700;margin-top:2px}
+.conn{display:flex;justify-content:center;align-items:center;gap:8px;font-size:.78rem;font-weight:700;color:var(--muted);padding:2px 26px 0}
+.conn i{width:9px;height:9px;border-radius:50%;background:#B9C4D6;flex:none}
+.conn.ok{color:#1E9E5A}.conn.ok i{background:#40C057;box-shadow:0 0 8px #40C057}
+.conn.err{color:var(--bad)}.conn.err i{background:var(--bad)}
+.cfoot{display:flex;justify-content:space-between;align-items:center;padding:10px 26px 20px}
+[hidden]{display:none!important}
+@media (max-width:900px){.opts{grid-template-columns:1fr}.cform{grid-template-columns:1fr}}
+.mhead span{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.18em;color:var(--gold)}
+.mhead h1{margin:6px 0 4px;font-size:1.6rem;letter-spacing:-.01em}
+.mhead p{margin:0;color:#C8D3E8;font-size:.9rem}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:24px 26px 10px}
+.opt{position:relative;display:flex;flex-direction:column;gap:10px;text-align:left;border:2px solid var(--line);border-radius:18px;padding:20px;background:#fff;cursor:pointer;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s,box-shadow .15s}
+.opt:hover,.opt:focus-visible{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 18px 30px -18px rgba(76,110,245,.8);outline:none}
+.opt .ic{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;font-size:1.6rem;background:var(--sel)}
+.opt.cs .ic{background:linear-gradient(135deg,#12B886,#1098AD)}
+.opt.lg .ic{background:linear-gradient(135deg,#F59F00,#E8590C)}
+.opt.lg .go{background:linear-gradient(135deg,#F59F00,#E8590C)}
+.opt b{font-size:1.02rem;letter-spacing:.02em;line-height:1.3}
+.opt small{color:var(--muted);font-size:.84rem;line-height:1.45}
+.opt ul{margin:0;padding-left:18px;color:var(--muted);font-size:.8rem;line-height:1.55}
+.opt .go{margin-top:auto;align-self:flex-start;border-radius:11px;padding:9px 16px;font-weight:800;font-size:.86rem;color:#fff;background:var(--sel)}
+.opt.cs .go{background:linear-gradient(135deg,#12B886,#1098AD)}
+.mfoot{padding:12px 26px 20px;text-align:center;font-size:.74rem;color:var(--muted)}
+/* red guiding hotspot */
+.hs{position:absolute;top:18px;right:18px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#FF4D4D 0 34%,rgba(224,49,49,.55) 36% 62%,transparent 64%);animation:flash 1.9s ease-in-out infinite;pointer-events:none}
+.hs::after{content:'';position:absolute;inset:-9px;border-radius:50%;border:3px solid rgba(224,49,49,.85);animation:ring 1.9s ease-out infinite}
+@keyframes flash{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.78)}}
+@keyframes ring{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.7);opacity:0}}
+@media (max-width:700px){.opts{grid-template-columns:1fr}.logo{height:40px}.phases{display:none}}
+@media (prefers-reduced-motion:reduce){.mbox,.hs,.hs::after{animation:none}}
+</style>
 </head>
 <body>
-<!-- Logos: fixed, transparent background -->
 <img class="logo logo-l" src="Images/logo.png" alt="School logo" onerror="this.classList.add('missing')">
 <img class="logo logo-r" src="Images/logo.png" alt="School logo" onerror="this.classList.add('missing')">
+<div class="phases"><b>PBL</b><span class="done">✓ PHASE I</span><i>-</i><span class="on">PHASE II</span><i>-</i><span class="on">PHASE III</span></div>
 
-<div class="app">
- <!-- ===================== SIDEBAR ===================== -->
- <nav class="nav" aria-label="Project steps">
-  <div class="brandzone">
-   <div class="phases" id="phases"><b>PBL</b><span class="done" title="Completed in Q1">✓ PHASE I</span><i>-</i><span class="on">PHASE II</span><i>-</i><span class="on">PHASE III</span></div>
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+ <div class="mbox" id="pickBox">
+  <div class="mhead"><img class="mlogo" src="Images/logo.png" alt="Alrowad International Schools" onerror="this.classList.add('missing')"><span>ALROWAD INTERNATIONAL SCHOOLS | PROJECT BASED LEARNING</span><h1 id="mTitle">Choose your PBL</h1><p>Select your course to open your project dashboard.</p></div>
+  <div class="opts">
+   <a class="opt" href="cyber/index.html" id="optCyber">
+    <i class="hs" aria-hidden="true"></i>
+    <div class="ic">🛡️</div>
+    <b>PBL-ELECTIVE-CYBERSECURITY</b>
+    <small>Cybersecurity Roles Project for G10, G11 and G12 Elective Cybersecurity.</small>
+    <ul><li>20 cybersecurity job roles</li><li>12 entities: Hospital, School, Bank …</li><li>Security data and dashboard</li></ul>
+    <span class="go">Open →</span>
+   </a>
+   <a class="opt cs" href="computer-studies/index.html" id="optCS">
+    <div class="ic">📊</div>
+    <b>PBL-GRADE 11-COMPUTER STUDIES</b>
+    <small>Data Analysis Project for Grade 11 Computer Studies.</small>
+    <ul><li>8 data analysis projects</li><li>Data cleaning and findings</li><li>Interactive dashboard</li></ul>
+    <span class="go">Open →</span>
+   </a>
+   <a class="opt lg" href="LogicGatesProjects.html" id="optLG">
+    <div class="ic">💡</div>
+    <b>PBL-GRADE 10-COMPUTER STUDIES</b>
+    <small>Designing smart systems using Logic Gates for Grade 10 Computer Studies.</small>
+    <ul><li>Smart system projects</li><li>Logic gates and circuits</li><li>Truth tables and testing</li></ul>
+    <span class="go">Open →</span>
+   </a>
   </div>
-  <div class="navscroll">
-   <h6>PROJECT STEPS</h6>
-   <div class="navgrp" id="navgrp"></div>
-   <div class="palette" id="palette" hidden></div>
+  <div class="checkbar"><button class="checkbtn" type="button" id="openCheck">🔎 CHECK MY PROJECT</button></div>
+  <div class="conn" id="conn"><i></i><span>Checking the Google Sheet connection…</span></div>
+  <div class="mfoot">Design and Development: Lone Firdous | Faculty: Computer Studies, Higher Grades | Alrowad International Schools</div>
+ </div>
+
+ <div class="mbox" id="checkBox" hidden>
+  <div class="mhead"><img class="mlogo" src="Images/logo.png" alt="Alrowad International Schools" onerror="this.classList.add('missing')"><span>ALROWAD INTERNATIONAL SCHOOLS | PROJECT BASED LEARNING</span><h1>Check My Project</h1><p>Enter the SID and grade. Every PBL project saved for this SID is listed and opens in a locked view.</p></div>
+  <div class="cform">
+   <div><label for="cSid">SID</label><input id="cSid" maxlength="20" placeholder="Student ID" autocomplete="off"></div>
+   <div><label for="cGrade">Grade</label><select id="cGrade"><option value="">Choose grade…</option><optgroup label="All PBLs in the grade"><option value="10">Grade 10</option><option value="11">Grade 11</option><option value="12">Grade 12</option></optgroup><optgroup label="Elective Cybersecurity"><option value="G10-Elective Cybersecurity">G10-Elective Cybersecurity</option><option value="G11-Elective Cybersecurity">G11-Elective Cybersecurity</option><option value="G12-Elective Cybersecurity">G12-Elective Cybersecurity</option></optgroup></select></div>
+   <button class="btnp" type="button" id="cGo">Check</button>
   </div>
-  <div class="navfoot">
-   <button class="fbtn red" id="btnReport" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>Project Report</button>
-   <button class="fbtn" id="btnMy" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>My Project</button>
-  </div>
- </nav>
-
- <!-- ===================== CONTENT ===================== -->
- <div class="content">
-  <header class="top">
-   <div class="tmark"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></div>
-   <div class="ttl"><h1 id="topTitle">Student Information</h1><p id="topSub">Step 1 of 7</p></div>
-   <div class="chips">
-    <span class="chip id"><em>SID</em><b id="tSid">—</b></span>
-    <span class="chip id"><em>NAME</em><b id="tName">—</b></span>
-    <span class="chip id"><em>GRADE</em><b id="tGrade">—</b></span>
-    <span class="chip conn" id="tConn"><i></i>Offline demo</span>
-   </div>
-  </header>
-
-  <main class="panel" id="panel">
-
-   <!-- 1. STUDENT INFO -->
-   <section class="sec" id="sec-info">
-    <div class="shead"><div class="k">STEP 1 OF 7</div><h2>Student Information</h2><p>Enter your details in English letters so they appear correctly on your report.</p></div>
-    <div class="alert" id="err-info"></div>
-    <div class="card">
-     <h4>Student details</h4><p class="hint">All fields are required.</p>
-     <div class="grid g4">
-      <div class="f"><label for="f_name">Student Name <em>*</em></label><input class="in" id="f_name" maxlength="60" placeholder="e.g. Omar Al-Harbi" autocomplete="off"></div>
-      <div class="f"><label for="f_sid">SID <em>*</em></label><input class="in" id="f_sid" maxlength="20" placeholder="Student ID" autocomplete="off"></div>
-      <div class="f"><label for="f_grade">Grade <em>*</em></label><select class="in" id="f_grade"></select></div>
-      <div class="f"><label for="f_section">Class / Section <em>*</em></label><select class="in" id="f_section"></select></div>
-     </div>
-    </div>
-    <div class="card guidebox" id="guideBox"></div>
-    <div class="navs"><span></span><button class="btn pri" type="button" data-save="info">Save &amp; Continue →</button></div>
-   </section>
-
-   <!-- 2. PROJECT SELECTION -->
-   <section class="sec" id="sec-select">
-    <div class="shead"><div class="k">STEP 2 OF 7</div><h2>Project Selection</h2><p>Choose your project and how you will work. This project covers <b>PBL Phase II and Phase III</b> (Phase I was completed in Q1).</p></div>
-    <div class="alert" id="err-select"></div>
-    <div class="card">
-     <h4>Choose your project</h4><p class="hint">The project list comes from your teacher's Google Sheet.</p>
-     <div class="row3">
-      <div class="f"><label for="s_project">Project <em>*</em></label><select class="in" id="s_project"></select></div>
-      <div class="f"><label for="s_type">Project Type <em>*</em></label><select class="in" id="s_type"></select></div>
-     </div>
-     <div id="projPreview" class="ppv"></div>
-    </div>
-    <div class="card"><h4>Project rubric</h4><p class="hint">This is how your project will be assessed.</p><div id="rubricSel"></div></div>
-    <div class="navs"><button class="btn gh" type="button" data-go="info">← Back</button><button class="btn pri" type="button" data-save="select">Save &amp; Continue →</button></div>
-   </section>
-
-   <!-- 3. PROJECT RUBRIC -->
-   <section class="sec" id="sec-rubric">
-    <div class="shead"><div class="k">STEP 3 OF 7</div><h2>Project Rubric</h2><p>Read each criterion carefully. Aim for the Excellent column in every row.</p></div>
-    <div class="alert" id="err-rubric"></div>
-    <div class="card"><div id="rubricFull"></div>
-     <label class="agree"><input type="checkbox" id="rubAck"><span><b>I have read the rubric</b> and I understand how my project will be assessed.</span></label>
-    </div>
-    <div class="navs"><button class="btn gh" type="button" data-go="select">← Back</button><button class="btn pri" type="button" data-save="rubric">Save &amp; Continue →</button></div>
-   </section>
-
-   <!-- 4. PROJECT PLANNING -->
-   <section class="sec" id="sec-plan">
-    <div class="shead"><div class="k">STEP 4 OF 7</div><h2>Project Planning</h2><p>Select the weeks of your project, then click (or click and drag) the days you will work on each step.</p></div>
-    <div class="alert" id="err-plan"></div>
-    <div class="card"><h4>1. Select your project weeks</h4><p class="hint">Choose one or more weeks, for example WEEK 15, 16 and 17.</p><div class="weekchips" id="weekChips"></div></div>
-    <div class="card"><h4>2. Gantt chart</h4><p class="hint">Each row is a project step. Click a day to select it, click again to clear it.</p><div class="gwrap" id="ganttWrap"></div></div>
-    <div class="navs"><button class="btn gh" type="button" data-go="rubric">← Back</button><button class="btn pri" type="button" data-save="plan">Save &amp; Continue →</button></div>
-   </section>
-
-   <!-- 5. PROJECT FLOWCHART -->
-   <section class="sec" id="sec-flow">
-    <div class="shead"><div class="k">STEP 5 OF 7</div><h2>Project Flowchart</h2><p>Drag the correct symbol from the left sidebar onto the canvas. The step text is added for you.</p></div>
-    <div class="alert" id="err-flow"></div>
-    <div class="card">
-     <div class="fchead"><div><div class="k">FLOWCHART CANVAS</div><h4 id="fcTitle">Project</h4><p class="hint" id="fcNext" style="margin:0"></p></div>
-      <div class="fcctl"><div class="fcprog"><b id="fcCount">0</b><span>/ 10 steps</span><div class="prog"><i id="fcBar"></i></div></div><button class="btn gh sm" id="fcUndo" type="button">↶ Undo</button><button class="btn gh sm" id="fcReset" type="button">Reset</button></div></div>
-     <div class="fcstage" id="fcStage"></div>
-    </div>
-    <div class="navs"><button class="btn gh" type="button" data-go="plan">← Back</button><button class="btn pri" type="button" data-save="flow">Save &amp; Continue →</button></div>
-   </section>
-
-   <!-- 6. DATA ANALYSIS -->
-   <section class="sec" id="sec-data">
-    <div class="shead"><div class="k">STEP 6 OF 7</div><h2>Data Analysis</h2><p>This is your project's data sheet. Correct every cell with a red background, then save.</p></div>
-    <div class="alert" id="err-data"></div>
-    <div id="dataBody"></div>
-    <div class="navs"><button class="btn gh" type="button" data-go="flow">← Back</button><button class="btn pri" type="button" data-save="data">Save &amp; Continue →</button></div>
-   </section>
-
-   <!-- 7. DASHBOARD DESIGNING -->
-   <section class="sec" id="sec-dash">
-    <div class="shead"><div class="k">STEP 7 OF 7</div><h2>Dashboard Designing</h2><p>Tick the charts you want. Your dashboard is built from your corrected data.</p></div>
-    <div class="alert" id="err-dash"></div>
-    <div class="dashgrid">
-     <div class="card chartlist"><h4>Chart list</h4><p class="hint">Select at least 3 charts.</p><div id="chartList"></div></div>
-     <div class="board" id="board"></div>
-    </div>
-    <div class="navs"><button class="btn gh" type="button" data-go="data">← Back</button><button class="btn pri" type="button" data-save="dash">Save &amp; Finish ✓</button></div>
-   </section>
-
-   <div class="credit">Design and Development: Lone Firdous | Faculty: Computer Studies, Higher Grades | Alrowad International Schools</div>
-  </main>
+  <div class="cmsg" id="cMsg"></div>
+  <div class="results" id="cRes"></div>
+  <div class="cfoot"><button class="btng" type="button" id="cBack">← Back to the PBL list</button><span style="font-size:.76rem;color:var(--muted)">Projects open read-only. Nothing can be changed.</span></div>
  </div>
 </div>
-
-<!-- My Project modal -->
-<div class="modal" id="myModal" hidden role="dialog" aria-modal="true" aria-labelledby="myTitle">
- <div class="mbox">
-  <div class="mhead"><span class="tb">MY PROJECT</span><h4 id="myTitle">Open your saved project</h4><p>Enter your grade and SID. Your dashboard loads from the Google Sheet.</p></div>
-  <div class="mbody">
-   <div class="f"><label for="m_grade">Grade</label><select class="in" id="m_grade"></select></div>
-   <div class="f"><label for="m_sid">SID</label><input class="in" id="m_sid" maxlength="20" placeholder="Student ID" autocomplete="off"></div>
-   <div class="mmsg" id="myMsg"></div>
-  </div>
-  <div class="mfoot"><button class="btn gh sm" id="myCancel" type="button">Cancel</button><button class="btn pri sm" id="myLoad" type="button">Load my project</button></div>
- </div>
-</div>
-
-<!-- Certificate -->
-<div class="modal cmodal" id="certModal" hidden role="dialog" aria-modal="true" aria-label="Certificate of completion">
- <div class="cwrap">
-  <div class="cert" id="certSheet"></div>
-  <div class="cbar"><button class="btn gh sm" id="certClose" type="button">Close</button><button class="btn pri sm" id="certPdf" type="button">⬇ Download Certificate (PDF)</button></div>
- </div>
-</div>
-
-<!-- Red guiding hotspot -->
-<div id="hotspot" class="off" aria-hidden="true"><i></i><span class="hs-lbl"></span></div>
-<div class="toast" id="toast" role="status"></div>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="pbl-config.js"></script>
+<script>
+/* Check My Project: lists every PBL project saved for a SID in the chosen grade */
+function jsonp(url,params){return new Promise((res,rej)=>{const cb='pblcb_'+Date.now()+'_'+Math.floor(Math.random()*1e6),sc=document.createElement('script');
+ const done=()=>{clearTimeout(t);try{delete window[cb];}catch(_){window[cb]=undefined;}sc.remove();},t=setTimeout(()=>{done();rej(new Error('JSONP timeout'));},25000);
+ window[cb]=d=>{done();res(d);};sc.onerror=()=>{done();rej(new Error('blocked'));};sc.src=url+'?'+new URLSearchParams(Object.assign({},params,{callback:cb})).toString();document.head.appendChild(sc);});}
+async function getAPI(url,params){try{const r=await fetch(url+'?'+new URLSearchParams(params).toString());if(!r.ok)throw new Error('HTTP '+r.status);return JSON.parse(await r.text());}catch(e){return await jsonp(url,params);}}
+(function(){
+ /* connection indicator: tells you at once whether the Web App answers */
+ (async()=>{const el=document.querySelector('#conn'),C0=window.PBL_SHARED||{},set=(c,t)=>{el.className='conn '+c;el.querySelector('span').textContent=t;};
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(C0.SCRIPT_URL||'')){set('err','Google Sheet not connected: paste the Web App URL (ending in /exec) into pbl-config.js.');return;}
+  try{const j=await getAPI(C0.SCRIPT_URL,{});set(j.ok?'ok':'err',j.ok?`Google Sheet connected ✓${j.version>=4?'':' (old Apps Script: deploy a New version of Code.gs)'}`:'Apps Script error: '+j.error);}
+  catch(e){set('err','Google Sheet not connected: open the Web App URL in a new tab. If it does not show "PBL Dashboards API is running", redeploy with Who has access: Anyone. If it does, this network or a browser extension blocks Google scripts.');}})();const $=s=>document.querySelector(s),C=window.PBL_SHARED||{},esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const show=v=>{$('#pickBox').hidden=v;$('#checkBox').hidden=!v;if(v)setTimeout(()=>$('#cSid').focus(),50);};
+ $('#openCheck').addEventListener('click',()=>show(true));$('#cBack').addEventListener('click',()=>show(false));
+ $('#cSid').addEventListener('keydown',e=>{if(e.key==='Enter')$('#cGo').click();});
+ const msg=(t,ok)=>{$('#cMsg').textContent=t;$('#cMsg').classList.toggle('ok',!!ok);};
+ $('#cGo').addEventListener('click',async()=>{const sid=$('#cSid').value.trim(),g=$('#cGrade').value;$('#cRes').innerHTML='';
+  if(!sid||!g){msg('Enter the SID and choose the grade.');return;}
+  if(!/^https:\/\//.test(C.SCRIPT_URL||'')){msg('The Google Sheet link is not set in pbl-config.js.');return;}
+  msg('Checking…',true);
+  const num=(g.match(/\d+/)||[''])[0],cyb=/elective/i.test(g),gl=cyb?g:`Grade ${g}`;
+  try{let j;try{j=await getAPI(C.SCRIPT_URL,{action:'check',sid,grade:num});}catch(_){throw new Error('BLOCKED');}if(j.ok===false)throw new Error('Apps Script error: '+j.error);if(!Array.isArray(j.projects))throw new Error('The live Apps Script is an old version. Deploy a New version of the new Code.gs.');
+   const list=(j.projects||[]).filter(p=>!cyb||(p.pbl==='Elective Cybersecurity'&&String(p.grade).toLowerCase()===g.toLowerCase()));if(!list.length){msg(`No saved project was found for SID ${sid} in ${gl}.`);return;}
+   msg(`${list.length} project${list.length===1?'':'s'} found for ${list[0].name||sid}.`,true);
+   $('#cRes').innerHTML=list.map(p=>{const P=(C.PBLS||[]).find(x=>x.id===p.pbl)||{name:p.pbl,folder:'',icon:'📁'};const [a,b]=String(p.steps||'0/8').split('/').map(Number),done=a&&a===b;
+    return `<a class="res" href="${P.folder}index.html?view=1&sid=${encodeURIComponent(p.sid)}"><span class="ic">${P.icon}</span><span><b>${esc(P.name)}</b><small>${esc(p.project||'No project chosen yet')} | ${esc(p.section||p.grade)} | ${esc(p.name)}</small></span><span class="tag${done?' done':''}">${done?'✓ Completed':esc(p.steps||'0')+' steps'}</span></a>`;}).join('');}
+  catch(e){console.warn(e);msg(e.message==='BLOCKED'?'The Google Sheet did not answer. Deploy a New version of Code.gs (version 4), then try again. If it still fails, this network or a browser extension blocks Google scripts: try mobile data or another browser.':e.message);}});
+})();
+/* the red hotspot moves to whichever option the student points at */
+(function(){const hs=document.querySelector('.hs');document.querySelectorAll('.opt').forEach(o=>{o.addEventListener('mouseenter',()=>o.appendChild(hs));o.addEventListener('focus',()=>o.appendChild(hs));});})();
+</script>
 </body>
 </html>
