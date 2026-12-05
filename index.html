@@ -141,7 +141,7 @@ async function getAPI(url,params){try{const r=await fetch(url+'?'+new URLSearchP
  /* connection indicator: tells you at once whether the Web App answers */
  (async()=>{const el=document.querySelector('#conn'),C0=window.PBL_SHARED||{},set=(c,t)=>{el.className='conn '+c;el.querySelector('span').textContent=t;};
   if(!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(C0.SCRIPT_URL||'')){set('err','Google Sheet not connected: paste the Web App URL (ending in /exec) into pbl-config.js.');return;}
-  try{const j=await getAPI(C0.SCRIPT_URL,{});set(j.ok?'ok':'err',j.ok?`Google Sheet connected ✓${j.version>=4?'':' (old Apps Script: deploy a New version of Code.gs)'}`:'Apps Script error: '+j.error);}
+  try{const j=await getAPI(C0.SCRIPT_URL,{});set(j.ok?'ok':'err',j.ok?`Google Sheet connected ✓${j.version>=5?'':' (old Apps Script: deploy a New version of Code.gs)'}`:'Apps Script error: '+j.error);}
   catch(e){set('err','Google Sheet not connected: open the Web App URL in a new tab. If it does not show "PBL Dashboards API is running", redeploy with Who has access: Anyone. If it does, this network or a browser extension blocks Google scripts.');}})();const $=s=>document.querySelector(s),C=window.PBL_SHARED||{},esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const show=v=>{$('#pickBox').hidden=v;$('#checkBox').hidden=!v;if(v)setTimeout(()=>$('#cSid').focus(),50);};
  $('#openCheck').addEventListener('click',()=>show(true));$('#cBack').addEventListener('click',()=>show(false));
@@ -152,12 +152,12 @@ async function getAPI(url,params){try{const r=await fetch(url+'?'+new URLSearchP
   if(!/^https:\/\//.test(C.SCRIPT_URL||'')){msg('The Google Sheet link is not set in pbl-config.js.');return;}
   msg('Checking…',true);
   const num=(g.match(/\d+/)||[''])[0],cyb=/elective/i.test(g),gl=cyb?g:`Grade ${g}`;
-  try{let j;try{j=await getAPI(C.SCRIPT_URL,{action:'check',sid,grade:num});}catch(_){throw new Error('BLOCKED');}if(j.ok===false)throw new Error('Apps Script error: '+j.error);if(!Array.isArray(j.projects))throw new Error('The live Apps Script is an old version. Deploy a New version of the new Code.gs.');
+  try{let j;try{j=await getAPI(C.SCRIPT_URL,{action:'check',stu:sid,grade:num});}catch(_){throw new Error('BLOCKED');}if(j.ok===false)throw new Error('Apps Script error: '+j.error);if(!Array.isArray(j.projects))throw new Error('The live Apps Script is an old version. Deploy a New version of the new Code.gs.');
    const list=(j.projects||[]).filter(p=>!cyb||(p.pbl==='Elective Cybersecurity'&&String(p.grade).toLowerCase()===g.toLowerCase()));if(!list.length){msg(`No saved project was found for SID ${sid} in ${gl}.`);return;}
    msg(`${list.length} project${list.length===1?'':'s'} found for ${list[0].name||sid}.`,true);
    $('#cRes').innerHTML=list.map(p=>{const P=(C.PBLS||[]).find(x=>x.id===p.pbl)||{name:p.pbl,folder:'',icon:'📁'};const [a,b]=String(p.steps||'0/8').split('/').map(Number),done=a&&a===b;
     return `<a class="res" href="${P.folder}index.html?view=1&sid=${encodeURIComponent(p.sid)}"><span class="ic">${P.icon}</span><span><b>${esc(P.name)}</b><small>${esc(p.project||'No project chosen yet')} | ${esc(p.section||p.grade)} | ${esc(p.name)}</small></span><span class="tag${done?' done':''}">${done?'✓ Completed':esc(p.steps||'0')+' steps'}</span></a>`;}).join('');}
-  catch(e){console.warn(e);msg(e.message==='BLOCKED'?'The Google Sheet did not answer. Deploy a New version of Code.gs (version 4), then try again. If it still fails, this network or a browser extension blocks Google scripts: try mobile data or another browser.':e.message);}});
+  catch(e){console.warn(e);msg(e.message==='BLOCKED'?'The Google Sheet did not answer. Deploy a New version of Code.gs (version 5), then try again. If it still fails, this network or a browser extension blocks Google scripts: try mobile data or another browser.':e.message);}});
 })();
 /* the red hotspot moves to whichever option the student points at */
 (function(){const hs=document.querySelector('.hs');document.querySelectorAll('.opt').forEach(o=>{o.addEventListener('mouseenter',()=>o.appendChild(hs));o.addEventListener('focus',()=>o.appendChild(hs));});})();
